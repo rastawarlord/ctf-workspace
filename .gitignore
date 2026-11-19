@@ -1,0 +1,19 @@
+# Third-party material and local-only files. Never commit these.
+courses/
+library/
+.venv/
+.DS_Store
+*.bak-*
+lab/.tunnels/
+reports/
+
+# Malware samples and detonation artifacts
+malware/*/samples/
+malware/**/*.bin
+
+# Challenge binaries (course-provided builds are not ours to publish)
+pwn/**/challenge
+pwn/**/*.elf
+pwn/**/core
+pwn/**/core.*
+__pycache__/

@@ -1,0 +1,38 @@
+{
+  "_comment": "Lab targets. host: 'dockerhost' (Docker host, LAN 192.168.86.49) or 'local' (this Mac). access: 'direct' (LAN) or 'tunnel' (SSH -L forward when off-LAN). Edit freely as the lab changes.",
+  "host_lan_ip": "192.168.86.49",
+  "ssh_alias": "dockerhost",
+  "targets": [
+    {
+      "name": "juice-shop",
+      "kind": "docker",
+      "host": "dockerhost",
+      "port": 3100,
+      "url": "http://192.168.86.49:3100",
+      "tunnel_local_port": 13100,
+      "access": "direct",
+      "notes": "Primary vulnerable target (Docker container on dockerhost)"
+    },
+    {
+      "name": "dvwa",
+      "kind": "docker",
+      "host": "dockerhost",
+      "port": 8081,
+      "url": "http://192.168.86.49:8081",
+      "tunnel_local_port": 18081,
+      "access": "direct",
+      "notes": "Primary vulnerable target (Docker container on dockerhost)"
+    },
+    {
+      "name": "metasploitable2",
+      "kind": "vm",
+      "host": "dockerhost",
+      "remote_addr": "192.168.56.101",
+      "port": 80,
+      "url": "http://192.168.56.101",
+      "tunnel_local_port": 18056,
+      "access": "tunnel",
+      "notes": "Metasploitable 2 VM (VirtualBox, host-only net on dockerhost). Address is DHCP-assigned; update remote_addr if it changes. Snapshot: baseline."
+    }
+  ]
+}
