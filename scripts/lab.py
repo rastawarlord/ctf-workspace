@@ -136,6 +136,8 @@ def cmd_status(_args):
                 detail = f"{e['container']} ({status})"
         elif name in by_name:
             state, detail = target_status(cfg, by_name[name])
+        elif e.get("kind") == "vm":
+            state, detail = "NOT CHECKED", "VM on host-only network; see notes in lab/targets.json"
         else:
             state, detail = "NOT SET", "no container or target configured"
         print(f"  {name:<16} {state:<8} {detail}")
