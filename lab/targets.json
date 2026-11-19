@@ -34,5 +34,57 @@
       "access": "tunnel",
       "notes": "Metasploitable 2 VM (VirtualBox, host-only net on dockerhost). Address is DHCP-assigned; update remote_addr if it changes. Snapshot: baseline."
     }
+  ],
+  "exploitable_environments": [
+    {
+      "name": "binexp-lab",
+      "kind": "container-image",
+      "host": "dockerhost",
+      "image": "binexp-lab:latest",
+      "base": "Ubuntu 22.04",
+      "owned": true,
+      "notes": "Binary-exploitation practice image on dockerhost (gdb 12.1). Run challenge binaries here. Used as the base for ctf-lab."
+    },
+    {
+      "name": "ctf-lab",
+      "kind": "container-image",
+      "host": "dockerhost",
+      "image": "ctf-lab:latest",
+      "base": "binexp-lab:latest",
+      "owned": true,
+      "notes": "Challenge runner built from lab/docker/Dockerfile (gdb with pwndbg, pwntools, ropper, ROPgadget, i386 multilib). Driven by the ctf-lab MCP run_in_lab tool."
+    },
+    {
+      "name": "juice-shop",
+      "kind": "container",
+      "host": "dockerhost",
+      "url": "http://192.168.86.49:3100",
+      "owned": true,
+      "notes": "OWASP Juice Shop web target (see targets above)."
+    },
+    {
+      "name": "dvwa",
+      "kind": "container",
+      "host": "dockerhost",
+      "url": "http://192.168.86.49:8081",
+      "owned": true,
+      "notes": "Damn Vulnerable Web App (see targets above)."
+    },
+    {
+      "name": "metasploitable2",
+      "kind": "vm",
+      "host": "dockerhost",
+      "url": "http://192.168.56.101",
+      "owned": true,
+      "notes": "Metasploitable 2 VM, host-only network (see targets above)."
+    },
+    {
+      "name": "thezoo",
+      "kind": "container",
+      "host": "dockerhost",
+      "image": "thezoo:local",
+      "owned": true,
+      "notes": "Malware sample container. Not an exploit target. Network none, no mounts. Samples are extracted inside the container only."
+    }
   ]
 }

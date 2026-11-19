@@ -62,9 +62,18 @@ Use the `ctf-lab` MCP server's `run_in_lab` tool for this. It base64-encodes the
 2. Use a clean config: set `DOCKER_CONFIG` to a folder with `config.json` containing `{}`, and set `DOCKER_BUILDKIT=0` for builds.
 3. If neither works, ask the user to run the pull in a local session on the host.
 
+## Exploitable environments we own
+
+The full list is in `lab/targets.json` under `exploitable_environments`. All of them are ours and are for practice only:
+
+- `binexp-lab:latest`: binary-exploitation practice image (Ubuntu 22.04, gdb 12.1). Run challenge binaries here.
+- `ctf-lab:latest`: challenge runner built from `lab/docker/Dockerfile` on top of `binexp-lab`. The `run_in_lab` tool uses it.
+- `juice-shop`, `dvwa`, `metasploitable2`: vulnerable web apps and VM (listed under the web targets below).
+- `thezoo`: malware sample container. Not an exploit target.
+
 ## Lab web targets
 
-From `lab/targets.json` (checked by `scripts/lab.py status`):
+From `lab/targets.json` `targets` (checked by `scripts/lab.py status`):
 - Juice Shop: http://192.168.86.49:3100
 - DVWA: http://192.168.86.49:8081
 - Metasploitable2 (VM): http://192.168.56.101 via tunnel `lab.py tunnel metasploitable2` (local port 18056)
