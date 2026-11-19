@@ -14,8 +14,8 @@ Find the password that makes `asm1` print `access granted`.
 
 ## Reference (look here first)
 
-Library folder: `CTF/library/`
-- `intel-asm-crib.md`: local crib with the instructions used here and PDF page references.
+Reference PDFs: `CTF/library/` (not in git). Our summary: `notes/intel-asm-crib.md`.
+- `notes/intel-asm-crib.md`: our crib with the instructions used here and PDF page references.
 - `tiny-guide-to-x86-assembly.pdf`: basics, control flow.
 - `325462-sdm-vol-1-2abcd-3abcd.pdf`: Intel SDM. Instruction entries in Volume 2, for example `movzx` (PDF p. 480), `cmp` (p. 751), `xor` (p. 1712), `syscall` (p. 1873).
 
