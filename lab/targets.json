@@ -43,6 +43,7 @@
       "image": "binexp-lab:latest",
       "base": "Ubuntu 22.04",
       "owned": true,
+      "privilege": "root inside the container",
       "notes": "Binary-exploitation practice image on dockerhost (gdb 12.1). Run challenge binaries here. Used as the base for ctf-lab."
     },
     {
@@ -52,6 +53,7 @@
       "image": "ctf-lab:latest",
       "base": "binexp-lab:latest",
       "owned": true,
+      "privilege": "root inside the container",
       "notes": "Challenge runner built from lab/docker/Dockerfile (gdb with pwndbg, pwntools, ropper, ROPgadget, i386 multilib). Driven by the ctf-lab MCP run_in_lab tool."
     },
     {
@@ -61,6 +63,7 @@
       "container": "labs-juice-shop-1",
       "url": "http://192.168.86.49:3100",
       "owned": true,
+      "privilege": "container root; host Docker control via rasta (Windows administrator)",
       "notes": "OWASP Juice Shop web target (see targets above)."
     },
     {
@@ -70,6 +73,7 @@
       "container": "labs-dvwa-1",
       "url": "http://192.168.86.49:8081",
       "owned": true,
+      "privilege": "container root; host Docker control via rasta (Windows administrator)",
       "notes": "Damn Vulnerable Web App (see targets above)."
     },
     {
@@ -78,6 +82,7 @@
       "host": "dockerhost",
       "url": "http://192.168.56.101",
       "owned": true,
+      "privilege": "root on the VM (default Metasploitable 2 accounts); VirtualBox control via rasta (Windows administrator)",
       "notes": "Metasploitable 2 VM, host-only network (see targets above)."
     },
     {
@@ -87,7 +92,17 @@
       "container": "thezoo",
       "image": "thezoo:local",
       "owned": true,
+      "privilege": "container root with all capabilities dropped; no-new-privileges",
       "notes": "Malware sample container. Not an exploit target. Network none, no mounts. Samples are extracted inside the container only."
+    },
+    {
+      "name": "analysis-linux",
+      "kind": "vm",
+      "host": "dockerhost",
+      "owned": true,
+      "privilege": "root on the VM via SSH key (password login disabled); VirtualBox control via rasta (Windows administrator)",
+      "notes": "AnalysisLinux VM (Debian 13), host-only network only, snapshot 'clean'. Malware detonation only. Address is DHCP; find it by MAC 08:00:27:ca:2d:eb."
     }
-  ]
+  ],
+  "privilege_note": "All entries above are owned by the user, who has root or administrator access on each. Use for practice, CTF and malware analysis only. Credentials are never stored in this file."
 }

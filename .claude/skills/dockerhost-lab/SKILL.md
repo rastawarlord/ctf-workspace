@@ -64,7 +64,9 @@ Use the `ctf-lab` MCP server's `run_in_lab` tool for this. It base64-encodes the
 
 ## Exploitable environments we own
 
-The full list is in `lab/targets.json` under `exploitable_environments`. All of them are ours and are for practice only:
+The full list is in `lab/targets.json` under `exploitable_environments`. The user owns all of them and has root or administrator access on each (container root, VM root, or Windows administrator on the host). They are in scope for exploitation, privilege escalation and malware-analysis practice. Stay within this list: anything else needs explicit authorization. Each entry in the list records its privilege level.
+
+Environments:
 
 - `binexp-lab:latest`: binary-exploitation practice image (Ubuntu 22.04, gdb 12.1). Run challenge binaries here.
 - `ctf-lab:latest`: challenge runner built from `lab/docker/Dockerfile` on top of `binexp-lab`. The `run_in_lab` tool uses it.
