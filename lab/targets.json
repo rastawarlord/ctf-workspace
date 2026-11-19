@@ -58,6 +58,7 @@
       "name": "juice-shop",
       "kind": "container",
       "host": "dockerhost",
+      "container": "labs-juice-shop-1",
       "url": "http://192.168.86.49:3100",
       "owned": true,
       "notes": "OWASP Juice Shop web target (see targets above)."
@@ -66,6 +67,7 @@
       "name": "dvwa",
       "kind": "container",
       "host": "dockerhost",
+      "container": "labs-dvwa-1",
       "url": "http://192.168.86.49:8081",
       "owned": true,
       "notes": "Damn Vulnerable Web App (see targets above)."
@@ -82,6 +84,7 @@
       "name": "thezoo",
       "kind": "container",
       "host": "dockerhost",
+      "container": "thezoo",
       "image": "thezoo:local",
       "owned": true,
       "notes": "Malware sample container. Not an exploit target. Network none, no mounts. Samples are extracted inside the container only."

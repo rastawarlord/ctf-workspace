@@ -2,7 +2,7 @@
 """Helper for the CTF lab workflow: tools on the Mac, targets on the Docker host.
 
 Commands:
-  status                    check each target in lab/targets.json (TCP connect + HTTP)
+  status                    check targets and owned exploitable environments (lab/targets.json)
   tunnel [name ...]         open SSH port forwards for targets (default: all with a port)
   untunnel                  close SSH port forwards opened by this script
   pull <dir> <remote-path>  copy a folder from the Docker host into <dir> (e.g. evidence)
@@ -12,6 +12,7 @@ Commands:
 Uses only the standard library and the system ssh/scp.
 """
 import argparse
+import base64
 import json
 import os
 import shlex
@@ -55,23 +56,89 @@ def check_http(url, timeout=5):
         return None
 
 
+PS_HOST_STATE = (
+    'docker ps -a --format "{{.Names}}|{{.Status}}"\n'
+    'Write-Output "---IMAGES---"\n'
+    'docker image ls --format "{{.Repository}}:{{.Tag}}"\n'
+)
+
+
+def host_state(cfg):
+    """One SSH call to dockerhost. Returns (containers {name: status}, images set), or (None, None)."""
+    enc = base64.b64encode(PS_HOST_STATE.encode("utf-16-le")).decode("ascii")
+    try:
+        r = subprocess.run(
+            ["ssh", "-o", "ConnectTimeout=8", cfg["ssh_alias"], "powershell -NoProfile -EncodedCommand " + enc],
+            capture_output=True, text=True, timeout=60,
+        )
+    except (subprocess.TimeoutExpired, OSError):
+        return None, None
+    if r.returncode != 0:
+        return None, None
+    containers, images, in_images = {}, set(), False
+    for raw in r.stdout.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("<") or line.startswith("#<") or "CLIXML" in line:
+            continue
+        if line == "---IMAGES---":
+            in_images = True
+        elif in_images:
+            images.add(line)
+        elif "|" in line:
+            name, status = line.split("|", 1)
+            containers[name] = status
+    return containers, images
+
+
+def target_status(cfg, t):
+    """Return (state, detail) for one entry in targets. Tunnel targets are probed on their local port."""
+    if not usable(t):
+        return "NOT SET", "edit lab/targets.json"
+    if t["access"] == "tunnel":
+        port = t["tunnel_local_port"]
+        url = f"http://127.0.0.1:{port}"
+        if not check_tcp("127.0.0.1", port):
+            return "DOWN", f"{t['url']} (tunnel closed: scripts/lab.py tunnel {t['name']})"
+    else:
+        host = cfg["host_lan_ip"] if t["host"] == "dockerhost" else "127.0.0.1"
+        port = t["port"]
+        url = t["url"]
+        if not check_tcp(host, port):
+            return "DOWN", t["url"]
+    http = check_http(url) if t["kind"] != "service" else None
+    return "UP", t["url"] + (f" http={http}" if http is not None else "")
+
+
 def cmd_status(_args):
     cfg = load_targets()
+    print("TARGETS")
     for t in cfg["targets"]:
-        if not usable(t):
-            print(f"{t['name']:<14} not configured (edit lab/targets.json)")
-            continue
-        host = cfg["host_lan_ip"] if t["host"] == "dockerhost" else "127.0.0.1"
-        if t["access"] == "tunnel":
-            host = "127.0.0.1"
-            port = t["tunnel_local_port"]
+        state, detail = target_status(cfg, t)
+        print(f"  {t['name']:<16} {state:<8} {detail}")
+
+    print("\nEXPLOITABLE ENVIRONMENTS (owned)")
+    containers, images = host_state(cfg)
+    by_name = {t["name"]: t for t in cfg["targets"]}
+    for e in cfg.get("exploitable_environments", []):
+        name = e["name"]
+        if containers is None:
+            state, detail = "HOST?", f"cannot reach {cfg['ssh_alias']} over SSH"
+        elif e.get("kind") == "container-image":
+            present = e["image"] in images
+            state = "IMAGE" if present else "MISSING"
+            detail = e["image"]
+        elif e.get("container"):
+            status = containers.get(e["container"])
+            if status is None:
+                state, detail = "MISSING", f"no container {e['container']}"
+            else:
+                state = "RUNNING" if status.startswith("Up") else "STOPPED"
+                detail = f"{e['container']} ({status})"
+        elif name in by_name:
+            state, detail = target_status(cfg, by_name[name])
         else:
-            port = t["port"]
-        tcp = check_tcp(host, port)
-        http = check_http(t["url"]) if t["kind"] != "service" and tcp else None
-        state = "UP" if tcp else "DOWN"
-        extra = f" http={http}" if http is not None else ""
-        print(f"{t['name']:<14} {state:<5} {t['url']}{extra}")
+            state, detail = "NOT SET", "no container or target configured"
+        print(f"  {name:<16} {state:<8} {detail}")
 
 
 def tunnel_pidfile(name):
