@@ -1,6 +1,6 @@
 # REA learning notes
 
-Owner: rasta. Repo: `/Users/rasta/Downloads/rea` (branch `main`, HEAD `86cf8942d`, REA 6.9.0).
+Owner: rasta. Repo: `~/Downloads/rea` (branch `main`, HEAD `86cf8942d`, REA 6.9.0).
 This folder is untracked. Nothing here is committed.
 
 ## Contents
@@ -31,7 +31,7 @@ This folder is untracked. Nothing here is committed.
 | Item | State |
 |---|---|
 | REA | `rea --version` = 6.9.0 via `~/.local/bin/rea` (symlink) |
-| Claude Code MCP | Registered with `GHIDRA_INSTALL_DIR=/Users/rasta/tools/ghidra_12.2_PUBLIC` and `JAVA_HOME` (JDK 25 Zulu) |
+| Claude Code MCP | Registered with `GHIDRA_INSTALL_DIR=~/tools/ghidra_12.2_PUBLIC` and `JAVA_HOME` (JDK 25 Zulu) |
 | Ghidra | 12.2 at `~/tools/ghidra_12.2_PUBLIC` |
 | Ghidra native decompiler | Built from source: `Ghidra/Features/Decompiler/os/mac_x86_64/decompile`. To revert, delete that file. |
 | Hopper, IDA, JADX, Kuna | Not configured. Not needed so far. |

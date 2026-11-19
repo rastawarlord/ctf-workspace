@@ -2,7 +2,7 @@
 # Install the root-requiring CTF/RE/malware tools with MacPorts, then user-level extras.
 # Run this in a plain Terminal tab (not the Claude prompt): sudo needs a TTY for your password.
 #
-#   bash /Users/rasta/Documents/CTF/scripts/install-tools.sh
+#   bash ~/Documents/CTF/scripts/install-tools.sh
 #
 # Nothing here deletes files. It only installs. Never store the sudo password anywhere.
 set -euo pipefail
