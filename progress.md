@@ -9,6 +9,7 @@ Track: pwntools-tutorial walkthroughs first, then local crackmes, then pwn.colle
 | 3 | crackme | rev | courses/dont_hate_the_hacker_hate_the_code | RE | not started | |
 | 4 | crackme2 | rev | courses/dont_hate_the_hacker_hate_the_code | RE | not started | |
 | 5 | crackme3 | rev | courses/dont_hate_the_hacker_hate_the_code | RE | not started | |
+| 6 | asm-crackme-1 | rev | ours (raw x86-64, syscalls only) | static ELF, no libc | ready | binary in `rev/asm-crackme-1/bin/`. Reference: `library/intel-asm-crib.md` |
 
 ## Daily loop (weekdays)
 

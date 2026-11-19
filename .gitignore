@@ -17,3 +17,6 @@ pwn/**/*.elf
 pwn/**/core
 pwn/**/core.*
 __pycache__/
+
+lab/authoring/
+rev/**/bin/
