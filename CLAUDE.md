@@ -52,7 +52,7 @@ A task is done when all of these are true:
 
 If a task is blocked, it's done only when the blocker and the next action are stated clearly.
 
-When a task is done or blocked on the user, send one `PushNotification` (under 200 characters, one line, no markdown). Lead with what the user needs to act on, for example "ctf-sandbox built and tested; 2 questions waiting". The notification reaches the iPhone only when Remote Control is connected.
+When a task has concluded, send one push to the user's iPhone as the last step, with `~/Documents/claude-push/scripts/notify.sh "<title>" "<one-line body>"`. Send it only when the task has concluded: never at the start, during the work, or while waiting for an answer. Lead the body with the result, for example "ctf-sandbox built and tested". The push reaches the iPhone only while the claude-push server and its tunnel are running and the phone is paired.
 
 ## Tools verified on the Mac
 
