@@ -1,6 +1,6 @@
 {
-  "_comment": "Lab targets. host: 'dockerhost' (Docker host, LAN 192.168.86.49) or 'local' (this Mac). access: 'direct' (LAN) or 'tunnel' (SSH -L forward when off-LAN). Edit freely as the lab changes.",
-  "host_lan_ip": "192.168.86.49",
+  "_comment": "Lab targets. host: 'dockerhost' (Docker host, LAN 192.168.86.50) or 'local' (this Mac). access: 'direct' (LAN) or 'tunnel' (SSH -L forward when off-LAN). Edit freely as the lab changes.",
+  "host_lan_ip": "192.168.86.50",
   "ssh_alias": "dockerhost",
   "targets": [
     {
@@ -8,7 +8,7 @@
       "kind": "docker",
       "host": "dockerhost",
       "port": 3100,
-      "url": "http://192.168.86.49:3100",
+      "url": "http://192.168.86.50:3100",
       "tunnel_local_port": 13100,
       "access": "direct",
       "notes": "Primary vulnerable target (Docker container on dockerhost)"
@@ -18,21 +18,10 @@
       "kind": "docker",
       "host": "dockerhost",
       "port": 8081,
-      "url": "http://192.168.86.49:8081",
+      "url": "http://192.168.86.50:8081",
       "tunnel_local_port": 18081,
       "access": "direct",
       "notes": "Primary vulnerable target (Docker container on dockerhost)"
-    },
-    {
-      "name": "metasploitable2",
-      "kind": "vm",
-      "host": "dockerhost",
-      "remote_addr": "192.168.56.101",
-      "port": 80,
-      "url": "http://192.168.56.101",
-      "tunnel_local_port": 18056,
-      "access": "tunnel",
-      "notes": "Metasploitable 2 VM (VirtualBox, host-only net on dockerhost). Address is DHCP-assigned; update remote_addr if it changes. Snapshot: baseline."
     }
   ],
   "exploitable_environments": [
@@ -61,7 +50,7 @@
       "kind": "container",
       "host": "dockerhost",
       "container": "labs-juice-shop-1",
-      "url": "http://192.168.86.49:3100",
+      "url": "http://192.168.86.50:3100",
       "owned": true,
       "privilege": "container root; host Docker control via rasta (Windows administrator)",
       "notes": "OWASP Juice Shop web target (see targets above)."
@@ -71,19 +60,10 @@
       "kind": "container",
       "host": "dockerhost",
       "container": "labs-dvwa-1",
-      "url": "http://192.168.86.49:8081",
+      "url": "http://192.168.86.50:8081",
       "owned": true,
       "privilege": "container root; host Docker control via rasta (Windows administrator)",
       "notes": "Damn Vulnerable Web App (see targets above)."
-    },
-    {
-      "name": "metasploitable2",
-      "kind": "vm",
-      "host": "dockerhost",
-      "url": "http://192.168.56.101",
-      "owned": true,
-      "privilege": "root on the VM (default Metasploitable 2 accounts); VirtualBox control via rasta (Windows administrator)",
-      "notes": "Metasploitable 2 VM, host-only network (see targets above)."
     },
     {
       "name": "thezoo",
@@ -94,14 +74,6 @@
       "owned": true,
       "privilege": "container root with all capabilities dropped; no-new-privileges",
       "notes": "Malware sample container. Not an exploit target. Network none, no mounts. Samples are extracted inside the container only."
-    },
-    {
-      "name": "analysis-linux",
-      "kind": "vm",
-      "host": "dockerhost",
-      "owned": true,
-      "privilege": "root on the VM via SSH key (password login disabled); VirtualBox control via rasta (Windows administrator)",
-      "notes": "AnalysisLinux VM (Debian 13), host-only network only, snapshot 'clean'. Malware detonation only. Address is DHCP; find it by MAC 08:00:27:ca:2d:eb."
     }
   ],
   "privilege_note": "All entries above are owned by the user, who has root or administrator access on each. Use for practice, CTF and malware analysis only. Credentials are never stored in this file."

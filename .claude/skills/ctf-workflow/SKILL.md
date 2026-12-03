@@ -32,7 +32,7 @@ Category routing:
 
 - Static work (file, strings, Ghidra, r2, pwntools scripting) runs on the Mac.
 - Anything that executes a Linux ELF runs in the `ctf-lab` container on dockerhost. Use the `ctf-lab` MCP tools (`run_in_lab`) or the `dockerhost-lab` skill.
-- Malware is never executed on the Mac or the Windows host. Detonate only in AnalysisLinux.
+- Malware is never executed on the Mac or the Windows host. Detonate only in the no-network `ctf-sandbox` container on dockerhost (see `malware-analysis`).
 
 ## 3. Solve loop
 

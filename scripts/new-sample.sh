@@ -28,7 +28,7 @@ cat > "$dir/notes.md" <<N
 - SHA-256: $(shasum -a 256 "$S" | cut -d' ' -f1)
 - Type: $(cut -d: -f2- file.txt)
 ## Triage
-## Dynamic (VM only: snapshot name, network mode)
+## Dynamic (ctf-sandbox container only: image, network mode)
 ## IOCs
 ## Conclusion
 N

@@ -7,10 +7,10 @@ description: Operating the dockerhost lab from the Mac. SSH access to the Window
 
 ## Host
 
-- Windows 11 PC with GPUs. LAN address `192.168.86.49` (DHCP, so it can change; check `~/.ssh/config` and `lab/targets.json`).
+- Windows 11 PC with GPUs. LAN address `192.168.86.50` (DHCP, so it can change; check `~/.ssh/config` and `lab/targets.json`).
 - SSH alias `dockerhost`, user `rasta` (a local administrator). Key: `~/.ssh/id_ed25519_docker_new`. Key login only.
 - Default remote shell is `cmd.exe`. Linux commands (`exec`, `[`, `sleep`) fail. Use PowerShell.
-- Docker Desktop (Linux engine, v29). Ollama at `http://192.168.86.49:11434` (LAN only; prefer `ssh -L 11434:localhost:11434 dockerhost` from other projects).
+- Docker Desktop (Linux engine, v29). Ollama at `http://192.168.86.50:11434` (LAN only; prefer `ssh -L 11434:localhost:11434 dockerhost` from other projects).
 
 ## Quoting rule
 
@@ -76,8 +76,8 @@ Environments:
 ## Lab web targets
 
 From `lab/targets.json` `targets` (checked by `scripts/lab.py status`):
-- Juice Shop: http://192.168.86.49:3100
-- DVWA: http://192.168.86.49:8081
+- Juice Shop: http://192.168.86.50:3100
+- DVWA: http://192.168.86.50:8081
 - Metasploitable2 (VM): http://192.168.56.101 via tunnel `lab.py tunnel metasploitable2` (local port 18056)
 
 Use them only for labs you own or practice environments.
