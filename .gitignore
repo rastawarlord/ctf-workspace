@@ -20,3 +20,12 @@ __pycache__/
 
 lab/authoring/
 rev/**/bin/
+
+# Bulk and regenerable data (READMEs stay tracked)
+inputs/*
+!inputs/README.md
+outputs/*
+!outputs/README.md
+
+# Local-only planning document
+CTF-Lab-briefing.pdf
