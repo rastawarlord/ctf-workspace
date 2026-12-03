@@ -27,7 +27,7 @@ Not committed (gitignored, third-party):
 - **Mac (this machine):** static analysis, notes, pwntools scripting, Ghidra GUI, rizin and radare2, MacPorts tools. ELF challenge binaries do not run on macOS, and no qemu is available here.
 - **dockerhost** (`192.168.86.50`, Windows 11, SSH alias `dockerhost`, user `rasta`): runs every Docker container, including the `ctf-lab` image that executes challenge binaries, theZoo, and the LLM endpoints. Docker never runs on the Mac. See the `dockerhost-lab` skill.
 - **Malware detonation:** only in the `ctf-sandbox` container on dockerhost, with `--network none`. See the `malware-analysis` skill. Docker never runs on the Mac, and samples never run on the Mac or the Windows host.
-- **Challenge binaries** run in the `ctf-lab` container on dockerhost. Everything dynamic runs in a container.
+- **Challenge binaries** run in the `ctf-lab` container on dockerhost.
 
 ## Rules
 
@@ -56,12 +56,12 @@ When a task is done or blocked on the user, send one `PushNotification` (under 2
 
 ## Tools verified on the Mac
 
-- `checksec`, `file`, `strings`, `objdump`, `llvm-readelf`, `nm`
+- `checksec`, `file`, `strings`, `objdump`, `llvm-readelf` (MacPorts name: `llvm-readelf-mp-22`), `nm`
 - `radare2` (`r2`), `ghidra` (`~/.local/bin/ghidra`, MacPorts ghidra 12.1.4)
 - `gdb` is installed as `ggdb`. `pwndbg` is at `~/.local/bin/pwndbg`.
 - `~/.venvs/re-pwn/bin/python`: pwntools 4.15.1, ropper, ROPgadget
 - `nmap`, `sqlmap`, `ffuf`, `gobuster`, `hydra`, `john`, `hashcat`, `binwalk`, `exiftool`, `socat`, `pwninit` (`~/.cargo/bin`), `patchelf` and `nasm` (MacPorts)
-- Missing: `7z`, `yara`, `upx`, `wget`, `nikto`, `volatility3`, `ssdeep`. Run `scripts/install-tools.sh` as the user.
+- Checked on 2026-12-03. Missing: `7z`, `yara`, `upx`, `wget`, `nikto`, `ssdeep`. `7z` is available inside the `ctf-sandbox` image. Run `scripts/install-tools.sh` as the user.
 
 ## Progress
 
