@@ -6,11 +6,15 @@ This is the single project for CTF, reverse engineering (RE), pwn, and malware-a
 
 Committed to git (this repo, created by us):
 - `CLAUDE.md`, `README.md`, `progress.md`, `.gitignore`
-- `.claude/skills/`: six skills. Start with `ctf-workflow`.
-- `.claude/agents/ctf-analyst.md`: the analysis agent.
-- `pwn/`, `rev/`, `web/`, `crypto/`, `forensics/`, `misc/`: one folder per challenge, with `notes.md` and `solve.py`. Use `scripts/new-challenge.sh <category> <name>`.
+- `.claude/skills/`: eight skills. Start with `ctf-workflow`.
+- `.claude/agents/ctf-analyst.md`: the analysis agent. `.claude/agents/writeup-reviewer.md`: checks `solve.md` against `notes.md`, does not rewrite.
+- `pwn/`, `rev/` (and other category folders as they're needed): one folder per challenge, with `notes.md` and `solve.py`. Use `scripts/new-challenge.sh <category> <name>`.
 - `malware/<name>/`: static triage notes per sample. Samples are gitignored.
-- `lab/`: `targets.json` (lab targets), `docker/Dockerfile` (the `ctf-lab` image), `zoo/Dockerfile` (theZoo container), `vm/lab_preseed.cfg` (AnalysisLinux VM).
+- `lab/`: `targets.json` (lab targets), `docker/Dockerfile` (the `ctf-lab` image), `zoo/Dockerfile` (theZoo container), `sandbox/Dockerfile` (the `ctf-sandbox` container for malware detonation).
+- `docs/decisions.md`: why choices were made. Add an entry when a rule or layout changes.
+- `prompts/`: reusable prompts.
+- `inputs/` (never edited) and `outputs/` (regenerable, gitignored). See their README files.
+- `.claude/commands/new-challenge.md`: scaffolds a challenge folder.
 - `scripts/`: `lab.py`, `new-challenge.sh`, `new-sample.sh`, `install-tools.sh`.
 - `mcp/ctf-lab/server.py`: MCP server for lab operations on dockerhost.
 
@@ -21,8 +25,9 @@ Not committed (gitignored, third-party):
 ## Where things run
 
 - **Mac (this machine):** static analysis, notes, pwntools scripting, Ghidra GUI, rizin and radare2, MacPorts tools. ELF challenge binaries do not run on macOS, and no qemu is available here.
-- **dockerhost** (`192.168.86.49`, Windows 11, SSH alias `dockerhost`, user `rasta`): runs every Docker container, including the `ctf-lab` image that executes challenge binaries, theZoo, and the LLM endpoints. Docker never runs on the Mac. See the `dockerhost-lab` skill.
-- **Malware detonation:** only in the AnalysisLinux VM on dockerhost, with a host-only network. See the `malware-analysis` skill.
+- **dockerhost** (`192.168.86.50`, Windows 11, SSH alias `dockerhost`, user `rasta`): runs every Docker container, including the `ctf-lab` image that executes challenge binaries, theZoo, and the LLM endpoints. Docker never runs on the Mac. See the `dockerhost-lab` skill.
+- **Malware detonation:** only in the `ctf-sandbox` container on dockerhost, with `--network none`. See the `malware-analysis` skill. Docker never runs on the Mac, and samples never run on the Mac or the Windows host.
+- **Challenge binaries** run in the `ctf-lab` container on dockerhost. Everything dynamic runs in a container.
 
 ## Rules
 
@@ -33,6 +38,21 @@ Not committed (gitignored, third-party):
 - Commit only files we created. Don't commit `courses/`, `library/`, `malware/*/samples/`, binaries, or `.venv`. Commit messages end with the Co-Authored-By line from the system reminder.
 - Keep the `thezoo` container and the `claude-memory` Docker volume on dockerhost. Never prune them.
 - Do not change a challenge's binary. Exploit offsets depend on the exact build.
+- Everything dynamic runs in a container on dockerhost.
+- Keep the `CTF-Lab-briefing.pdf` file local and out of git (gitignored).
+- Log each rule or layout decision in `docs/decisions.md`.
+
+## Done means
+
+A task is done when all of these are true:
+- The work is complete, and each claim is backed by output you actually saw (a build log, a test run, a `git status`), not an assumption.
+- Any files changed are listed, and the state is clear: committed, staged, or left uncommitted on purpose.
+- Anything not verified is named as such, with the reason.
+- Nothing is left that Claude can do without the user. Open questions go in the final message.
+
+If a task is blocked, it's done only when the blocker and the next action are stated clearly.
+
+When a task is done or blocked on the user, send one `PushNotification` (under 200 characters, one line, no markdown). Lead with what the user needs to act on, for example "ctf-sandbox built and tested; 2 questions waiting". The notification reaches the iPhone only when Remote Control is connected.
 
 ## Tools verified on the Mac
 
