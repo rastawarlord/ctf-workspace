@@ -22,6 +22,17 @@
       "tunnel_local_port": 18081,
       "access": "direct",
       "notes": "Primary vulnerable target (Docker container on dockerhost)"
+    },
+    {
+      "name": "metasploitable2",
+      "kind": "vm",
+      "host": "dockerhost",
+      "remote_addr": "192.168.56.101",
+      "port": 80,
+      "url": "http://192.168.56.101",
+      "tunnel_local_port": 18056,
+      "access": "tunnel",
+      "notes": "Metasploitable 2 VM (VirtualBox, host-only net on dockerhost). Address is DHCP-assigned; update remote_addr if it changes. Snapshot: baseline."
     }
   ],
   "exploitable_environments": [
@@ -74,6 +85,15 @@
       "owned": true,
       "privilege": "container root with all capabilities dropped; no-new-privileges",
       "notes": "Malware sample container. Not an exploit target. Network none, no mounts. Samples are extracted inside the container only."
+    },
+    {
+      "name": "metasploitable2",
+      "kind": "vm",
+      "host": "dockerhost",
+      "url": "http://192.168.56.101",
+      "owned": true,
+      "privilege": "root on the VM (default Metasploitable 2 accounts); VirtualBox control via rasta (Windows administrator)",
+      "notes": "Metasploitable 2 VM, host-only network (see targets above)."
     }
   ],
   "privilege_note": "All entries above are owned by the user, who has root or administrator access on each. Use for practice, CTF and malware analysis only. Credentials are never stored in this file."

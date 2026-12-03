@@ -39,4 +39,5 @@ Format: date, decision, reason, and what it replaces (if anything). Entries belo
 - **Why:** the user wants everything in containers.
 - **Kept:** the HackerOneCreds path in `CLAUDE.md`. The user said the credential reference is fine.
 - **Kept:** the briefing PDF is local and gitignored.
+- **Decision 2026-12-03:** Metasploitable2 is the only VM. It stays as a lab target on dockerhost. No analysis VM exists or will be added.
 - **Done 2026-12-03:** `ctf-sandbox:local` built on dockerhost from `binexp-lab:latest` (Ubuntu 22.04). The Debian base was blocked by the credential helper over SSH. Harmless isolation test passed (uid 10001, no network, read-only root). Dockerhost moved to 192.168.86.50.

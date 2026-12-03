@@ -217,7 +217,7 @@ REPORT_TEMPLATE = """# {title}
 - Target(s):
 - Date:
 - Tester:
-- Environment: lab (Docker host / local VM)
+- Environment: lab (Docker host; Metasploitable2 VM where used)
 
 ## Summary
 

@@ -38,7 +38,7 @@ Not committed (gitignored, third-party):
 - Commit only files we created. Don't commit `courses/`, `library/`, `malware/*/samples/`, binaries, or `.venv`. Commit messages end with the Co-Authored-By line from the system reminder.
 - Keep the `thezoo` container and the `claude-memory` Docker volume on dockerhost. Never prune them.
 - Do not change a challenge's binary. Exploit offsets depend on the exact build.
-- Everything dynamic runs in a container on dockerhost.
+- Everything dynamic runs in a container on dockerhost. Metasploitable2 is the only VM: a lab target on dockerhost. No analysis VM exists or will be added.
 - Keep the `CTF-Lab-briefing.pdf` file local and out of git (gitignored).
 - Log each rule or layout decision in `docs/decisions.md`.
 
