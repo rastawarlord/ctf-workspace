@@ -1,5 +1,7 @@
 # REA learning notes
 
+> **Update 2026-12-03:** Claude Code now runs REA 7.0.0 from npm (`rea setup`), not the 6.9.0 clone. The versions and results below describe the earlier 6.9.0 setup. See `docs/decisions.md`.
+
 Owner: rasta. Repo: `~/Downloads/rea` (branch `main`, HEAD `86cf8942d`, REA 6.9.0).
 This folder is untracked. Nothing here is committed.
 

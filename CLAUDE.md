@@ -58,6 +58,7 @@ When a task has concluded, send one push to the user's iPhone as the last step, 
 
 - `checksec`, `file`, `strings`, `objdump`, `llvm-readelf` (MacPorts name: `llvm-readelf-mp-22`), `nm`
 - `radare2` (`r2`), `ghidra` (`~/.local/bin/ghidra`, MacPorts ghidra 12.1.4)
+- REA: MCP server `rea` (npm `rea-agents` 7.0.0, set up with `npx rea-agents@latest setup`). It uses Ghidra 12.2 at `~/tools/ghidra_12.2_PUBLIC` with JDK 25, because 12.1.4 is below its minimum.
 - `gdb` is installed as `ggdb`. `pwndbg` is at `~/.local/bin/pwndbg`.
 - `~/.venvs/re-pwn/bin/python`: pwntools 4.15.1, ropper, ROPgadget
 - `nmap`, `sqlmap`, `ffuf`, `gobuster`, `hydra`, `john`, `hashcat`, `binwalk`, `exiftool`, `socat`, `pwninit` (`~/.cargo/bin`), `patchelf` and `nasm` (MacPorts)

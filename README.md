@@ -12,6 +12,8 @@ scripts/lab.py status                    # check lab targets
 scripts/install-tools.sh                 # run in a plain terminal; installs root-level tools
 ```
 
+For questions about shipped software, ask Claude Code to use REA (MCP server `rea`). See the `reverse-engineering` skill.
+
 Linux challenge binaries run in the `ctf-lab` container on dockerhost. See the `dockerhost-lab` skill.
 
 ## License

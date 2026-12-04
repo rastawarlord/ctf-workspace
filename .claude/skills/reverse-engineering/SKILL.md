@@ -37,7 +37,7 @@ Goal: explain how the program decides, then produce the input or the solver. A c
 
 ## REA for shipped software
 
-For native binaries, Electron or JavaScript apps, Android apps, and browser behavior, the REA tool is available (`courses/rea`, MCP server `rea`). It records observed behavior with evidence IDs. Use it when the question is "how does this shipped app behave", not for ordinary CTF crackmes. The global `reverse-engineer-anything` skill covers it.
+For native binaries, Electron or JavaScript apps, Android apps, and browser behavior, the REA tool is available (npm `rea-agents` 7.0.0, MCP server `rea`, set up with `npx rea-agents@latest setup`). It records observed behavior with evidence IDs. Use it when the question is "how does this shipped app behave", not for ordinary CTF crackmes. The global `reverse-engineer-anything` skill covers it.
 
 ## Patching
 

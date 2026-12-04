@@ -45,3 +45,9 @@ Format: date, decision, reason, and what it replaces (if anything). Entries belo
 ## 2026-12-03: push app and server renamed
 
 The app is now `~/Documents/Super Intelligent Push` and the server is `~/Documents/super-intelligent-push-server`. The names are tool-neutral so any AI assistant, agent or script can send pushes. The done-task push rule uses the new `notify.sh` path.
+
+## 2026-12-03: REA moved from the local clone to the npm release
+
+- **Decision:** the user-wide `rea` MCP server is now managed by `rea setup` and runs `rea-agents` 7.0.0 from the npm cache, with Ghidra 12.2 (`~/tools/ghidra_12.2_PUBLIC`) and JDK 25. It replaces the 6.9.0 registration that ran from `courses/rea`.
+- **Why:** the user asked for `npx rea-agents@latest setup`. MacPorts Ghidra 12.1.4 is below REA's 12.2 minimum.
+- **Note:** deleting `~/.npm/_npx` or force-cleaning the npm cache breaks the server until setup is rerun. The previous config and skill are in `~/tools/rea-backup-20261203/`.
