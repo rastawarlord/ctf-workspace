@@ -52,7 +52,7 @@ A task is done when all of these are true:
 
 If a task is blocked, it's done only when the blocker and the next action are stated clearly.
 
-When a task has concluded, send one push to the user's iPhone as the last step, with `~/Documents/super-intelligent-push-server/scripts/notify.sh "<title>" "<one-line body>"`. Send it only when the task has concluded: never at the start, during the work, or while waiting for an answer. Lead the body with the result, for example "ctf-sandbox built and tested". The push reaches the iPhone only while the super-intelligent-push server and its tunnel are running and the phone is paired.
+When a task has concluded, send one push to the user's iPhone as the last step, with `~/Documents/si-notify-server/scripts/notify.sh "<title>" "<one-line body>"`. Send it only when the task has concluded: never at the start, during the work, or while waiting for an answer. Lead the body with the result, for example "ctf-sandbox built and tested". The push reaches the iPhone only while the SI Notify server and its tunnel are running and the phone is paired.
 
 ## Tools verified on the Mac
 
