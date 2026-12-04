@@ -1,0 +1,2 @@
+Intercepted message, dispatch 0042:
+JAM{jhlzhy_pz_qbza_h_zopma}
